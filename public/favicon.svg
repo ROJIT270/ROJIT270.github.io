@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#181A20" />
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#E8B85C" stroke-opacity="0.6" stroke-width="2" />
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#F3F1EC" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" letter-spacing="1">
+    RK
+  </text>
+</svg>
