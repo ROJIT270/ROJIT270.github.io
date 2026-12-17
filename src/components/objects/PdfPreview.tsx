@@ -30,6 +30,13 @@ const MIN_SCALE = 0.4;
 const MAX_SCALE = 2.6;
 const ZOOM_STEP = 0.2;
 
+function destroyPdfTarget(target: unknown) {
+  const destroy = (target as { destroy?: () => Promise<void> } | null)?.destroy;
+  if (typeof destroy === "function") {
+    void destroy.call(target).catch(() => {});
+  }
+}
+
 export function PdfPreview({ src }: PdfPreviewProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -104,7 +111,7 @@ export function PdfPreview({ src }: PdfPreviewProps) {
 
         if (!active) {
           try {
-            void doc.destroy().catch(() => {});
+            destroyPdfTarget(doc);
           } catch {
             // Safe ignore
           }
@@ -138,11 +145,7 @@ export function PdfPreview({ src }: PdfPreviewProps) {
       }
 
       try {
-        if (docInstance) {
-          void docInstance.destroy().catch(() => {});
-        } else if (taskInstance) {
-          void taskInstance.destroy().catch(() => {});
-        }
+        destroyPdfTarget(docInstance ?? taskInstance);
       } catch {
         // Prevent pdf.js unmount exception from bubbling
       }
