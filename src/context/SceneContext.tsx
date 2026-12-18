@@ -19,8 +19,6 @@ export const OBJECT_ORDER: DeskObjectId[] = [
   "contact"
 ];
 
-const TOUR_STORAGE_KEY = "rojit-room-tour-seen-v1";
-
 /** Returns 'day' between 6:00 AM and 5:59 PM local time, 'night' otherwise. */
 function getRealTimeTheme(): ThemeMode {
   const hour = new Date().getHours();
@@ -76,17 +74,11 @@ export function SceneProvider({ children }: { children: ReactNode }) {
     document.documentElement.classList.toggle("dark", theme === "night");
   }, [theme]);
 
-  // Launch the Clash of Clans-style spotlight tutorial automatically on first visit
+  // Launch the spotlight guide automatically on website open (both PC & Mobile)
   useEffect(() => {
-    try {
-      if (window.localStorage.getItem(TOUR_STORAGE_KEY) === "done") return;
-    } catch {
-      // Ignore storage restrictions
-    }
-
     const timer = window.setTimeout(() => {
       setShowTutorial(true);
-    }, 600);
+    }, 450);
 
     return () => window.clearTimeout(timer);
   }, []);
@@ -105,7 +97,6 @@ export function SceneProvider({ children }: { children: ReactNode }) {
 
     if (lampAutoTimerRef.current) window.clearTimeout(lampAutoTimerRef.current);
     if (next === "day") {
-      // Turn off immediately when entering daylight so lamp never glows during daytime
       setLampOn(false);
     } else {
       lampAutoTimerRef.current = window.setTimeout(() => {
@@ -145,7 +136,7 @@ export function SceneProvider({ children }: { children: ReactNode }) {
     [isTransitioningTheme, theme, runThemeTransition]
   );
 
-  // Night-only lamp toggle: cannot be turned on or off during daytime
+  // Night-only lamp toggle: locked off during daytime
   const toggleLamp = useCallback(() => {
     if (theme !== "night") return;
     setLampOn((prev) => !prev);
@@ -162,11 +153,6 @@ export function SceneProvider({ children }: { children: ReactNode }) {
 
   const finishTutorial = useCallback(() => {
     setShowTutorial(false);
-    try {
-      window.localStorage.setItem(TOUR_STORAGE_KEY, "done");
-    } catch {
-      // Ignore storage restrictions
-    }
   }, []);
 
   const openObject = useCallback((obj: DeskObjectId) => {

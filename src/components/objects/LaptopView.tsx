@@ -88,7 +88,7 @@ export function LaptopView() {
 
   return (
     <div className="relative h-full w-full overflow-hidden rounded-2xl border-2 border-[#161938] bg-[#10132A] shadow-[0_30px_90px_rgba(0,0,0,0.78)]">
-      {/* Painted Anime Monitor Close-Up on Wooden Desk */}
+      {/* Painted Anime Monitor Close-Up (Visible on BOTH Mobile & PC) */}
       <img
         src="./assets/obj-monitor.jpg"
         alt="Hand-painted anime desktop computer monitor on wooden desk"
@@ -96,25 +96,24 @@ export function LaptopView() {
         style={{
           filter: isDark ? "brightness(0.98)" : "brightness(1.08) saturate(0.92)"
         }}
-        className="pointer-events-none absolute inset-0 hidden h-full w-full object-fill md:block"
+        className="pointer-events-none absolute inset-0 h-full w-full object-fill"
       />
 
-      {/* ---------- EMBEDDED OS SCREEN INSIDE THE EXACT PAINTED MONITOR BEZEL (left: 10.2% -> 89.8%, top: 10.4% -> 80%) ---------- */}
+      {/* Embedded OS Screen Inside Exact Painted Monitor Bezel */}
       <motion.div
         initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scaleY: 0.04, scaleX: 0.65 }}
         animate={{ opacity: 1, scaleY: 1, scaleX: 1 }}
         transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-        className="relative flex h-full flex-col overflow-hidden bg-[#EEF3FB] text-[#1A2240] md:absolute md:left-[10.2%] md:top-[10.4%] md:h-[69.6%] md:w-[79.6%] md:rounded-[4px] dark:bg-[#0F1330]/96 dark:text-[#EEF2FF]"
+        className="absolute left-[10.2%] top-[10.4%] flex h-[69.6%] w-[79.6%] flex-col overflow-hidden rounded-[4px] bg-[#EEF3FB] text-[#1A2240] dark:bg-[#0F1330]/96 dark:text-[#EEF2FF]"
       >
-        {/* Power-On Horizontal Scan Sheen */}
         <div
           aria-hidden="true"
           className="animate-monitor-wake pointer-events-none absolute inset-0 z-20 bg-gradient-to-b from-transparent via-[#5CEBFF]/30 to-transparent"
         />
 
         {/* OS Window Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3A4E7A]/15 bg-[#E0E9F7] px-3.5 py-2 dark:border-[#5CEBFF]/18 dark:bg-[#171C42]">
-          <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#3A4E7A]/15 bg-[#E0E9F7] px-3 py-1.5 dark:border-[#5CEBFF]/18 dark:bg-[#171C42]">
+          <div className="flex items-center gap-2">
             <div className="flex items-center gap-1.5" aria-hidden="true">
               <span className="h-2.5 w-2.5 rounded-full bg-[#FF6B7A]" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#F5B951]" />
@@ -125,7 +124,7 @@ export function LaptopView() {
               <button
                 type="button"
                 onClick={() => setActiveTab("projects")}
-                className={`inline-flex items-center gap-1 rounded px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                className={`inline-flex items-center gap-1 rounded px-2.5 py-0.5 text-[11px] font-semibold transition cursor-pointer ${
                   activeTab === "projects"
                     ? "bg-[#2C3F73] text-white dark:bg-[#5CEBFF] dark:text-[#0E122B]"
                     : "text-[#3A4A73] hover:text-[#1A2240] dark:text-[#A9B5DF] dark:hover:text-white"
@@ -137,7 +136,7 @@ export function LaptopView() {
               <button
                 type="button"
                 onClick={() => setActiveTab("terminal")}
-                className={`inline-flex items-center gap-1 rounded px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                className={`inline-flex items-center gap-1 rounded px-2.5 py-0.5 text-[11px] font-semibold transition cursor-pointer ${
                   activeTab === "terminal"
                     ? "bg-[#2C3F73] text-white dark:bg-[#5CEBFF] dark:text-[#0E122B]"
                     : "text-[#3A4A73] hover:text-[#1A2240] dark:text-[#A9B5DF] dark:hover:text-white"
@@ -149,13 +148,13 @@ export function LaptopView() {
             </div>
           </div>
 
-          <span className="font-mono-code hidden text-[10px] text-[#4E5F8A] sm:inline dark:text-[#8E9DC9]">
+          <span className="font-mono-code text-[10px] text-[#4E5F8A] dark:text-[#8E9DC9]">
             rojit@cachyos:~/projects
           </span>
         </div>
 
         {/* Screen Content */}
-        <div className="flex-1 overflow-y-auto p-3.5 sm:p-4">
+        <div className="flex-1 overflow-y-auto p-3.5">
           <AnimatePresence mode="wait">
             {activeTab === "terminal" ? (
               <motion.div
@@ -163,7 +162,7 @@ export function LaptopView() {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
-                className="font-mono-code flex h-full min-h-[280px] flex-col justify-between rounded-lg border border-[#3A4E7A]/20 bg-[#1B223D] p-3.5 text-xs leading-relaxed text-[#E2E8F8] dark:border-[#5CEBFF]/20 dark:bg-[#090C20]"
+                className="font-mono-code flex h-full min-h-[240px] flex-col justify-between rounded-lg border border-[#3A4E7A]/20 bg-[#1B223D] p-3 text-xs leading-relaxed text-[#E2E8F8] dark:border-[#5CEBFF]/20 dark:bg-[#090C20]"
               >
                 <div className="space-y-2 overflow-y-auto">
                   {history.map((line, i) => (
@@ -179,7 +178,7 @@ export function LaptopView() {
 
                 <form
                   onSubmit={runCommand}
-                  className="mt-3 flex items-center gap-2 border-t border-white/12 pt-2.5"
+                  className="mt-3 flex items-center gap-2 border-t border-white/12 pt-2"
                 >
                   <span className="text-[#FF79A8]">❯</span>
                   <input
@@ -198,7 +197,7 @@ export function LaptopView() {
                 initial={{ opacity: 0, x: 12 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -12 }}
-                className="space-y-4"
+                className="space-y-3.5"
               >
                 <button
                   type="button"
@@ -215,7 +214,7 @@ export function LaptopView() {
                       src={selectedProject.image}
                       alt={selectedProject.title}
                       loading="lazy"
-                      className="max-h-48 w-full object-cover"
+                      className="max-h-44 w-full object-cover"
                     />
                   </div>
                 )}
@@ -231,13 +230,13 @@ export function LaptopView() {
                       </span>
                     )}
                   </div>
-                  <h2 className="mt-1 text-lg font-bold">{selectedProject.title}</h2>
-                  <p className="mt-1.5 text-xs text-[#3A486E] dark:text-[#C8D3F0]">
+                  <h2 className="mt-1 text-base font-bold lg:text-lg">{selectedProject.title}</h2>
+                  <p className="mt-1 text-xs text-[#3A486E] dark:text-[#C8D3F0]">
                     {selectedProject.summary}
                   </p>
                 </div>
 
-                <ul className="space-y-1.5 rounded-lg border border-[#3A4E7A]/15 bg-white/80 p-3.5 text-xs leading-relaxed text-[#253052] dark:border-[#6B7AD6]/25 dark:bg-[#171D44]/80 dark:text-[#DCE5FC]">
+                <ul className="space-y-1.5 rounded-lg border border-[#3A4E7A]/15 bg-white/80 p-3 text-xs leading-relaxed text-[#253052] dark:border-[#6B7AD6]/25 dark:bg-[#171D44]/80 dark:text-[#DCE5FC]">
                   {selectedProject.bullets.map((b, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D95B6A] dark:bg-[#5CEBFF]" />
@@ -250,7 +249,7 @@ export function LaptopView() {
                   {selectedProject.tags.map((t) => (
                     <span
                       key={t}
-                      className="font-mono-code rounded border border-[#3A4E7A]/18 bg-white/85 px-2 py-0.5 text-[10.5px] text-[#2A3861] dark:border-[#6B7AD6]/30 dark:bg-[#1B224D] dark:text-[#D5E0FC]"
+                      className="font-mono-code rounded border border-[#3A4E7A]/18 bg-white/85 px-2 py-0.5 text-[10px] text-[#2A3861] dark:border-[#6B7AD6]/30 dark:bg-[#1B224D] dark:text-[#D5E0FC]"
                     >
                       {t}
                     </span>
@@ -263,7 +262,7 @@ export function LaptopView() {
                       href={selectedProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md bg-[#2C3F73] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:brightness-110 dark:bg-[#5CEBFF] dark:text-[#0E122B]"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-[#2C3F73] px-3 py-1.5 text-xs font-semibold text-white transition hover:brightness-110 dark:bg-[#5CEBFF] dark:text-[#0E122B]"
                     >
                       <Github className="h-3.5 w-3.5" />
                       GitHub Repo
@@ -354,7 +353,7 @@ export function LaptopView() {
                     No projects match both filters. Clear the skill filter above.
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+                  <div className="grid grid-cols-2 gap-2.5">
                     {filteredProjects.map((project) => (
                       <article
                         key={project.id}
