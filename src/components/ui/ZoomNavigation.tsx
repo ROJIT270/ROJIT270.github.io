@@ -26,7 +26,6 @@ const DOCK_ITEMS: { id: DeskObjectId; label: string; icon: typeof User }[] = [
 export function ZoomNavigation() {
   const { activeObject, openObject, closeObject, cycleObject } = useScene();
 
-  // Global keyboard shortcuts while zoomed into an object
   useEffect(() => {
     if (!activeObject) return;
 
@@ -36,7 +35,6 @@ export function ZoomNavigation() {
         return;
       }
 
-      // Do not hijack left/right arrows while typing in inputs or terminal
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
 
@@ -57,35 +55,33 @@ export function ZoomNavigation() {
 
   return (
     <>
-      {/* Discreet Floating Back to Desk Pill */}
       <motion.button
         type="button"
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -12 }}
         onClick={closeObject}
-        className="fixed left-4 top-4 z-50 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#151926]/90 px-4 py-2 text-xs font-semibold text-[#F4F2EC] shadow-xl backdrop-blur-md transition hover:border-[#E8B85C] hover:text-[#E8B85C] cursor-pointer sm:left-6 sm:top-5"
+        className="fixed left-4 top-4 z-50 inline-flex items-center gap-2 rounded-full border border-[#7E8CE0]/40 bg-[#141738]/92 px-4 py-2 text-xs font-semibold text-[#EEF2FF] shadow-xl backdrop-blur-md transition hover:border-[#5CEBFF] hover:text-[#5CEBFF] cursor-pointer sm:left-6 sm:top-5"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        <span>Back to Desk</span>
+        <span>Back to Room</span>
         <kbd className="font-mono-code hidden rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-white/75 sm:inline">
           Esc
         </kbd>
       </motion.button>
 
-      {/* Floating Bottom Quick-Switch Object Dock */}
       <motion.nav
-        aria-label="Switch focused desk object"
+        aria-label="Switch focused room object"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 20 }}
         className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2"
       >
-        <div className="flex items-center gap-1 rounded-full border border-white/15 bg-[#151926]/92 px-2 py-1.5 shadow-2xl backdrop-blur-md">
+        <div className="flex items-center gap-1 rounded-full border border-[#7E8CE0]/40 bg-[#141738]/92 px-2 py-1.5 shadow-2xl backdrop-blur-md">
           <button
             type="button"
             onClick={() => cycleObject(-1)}
-            aria-label="Previous desk object"
+            aria-label="Previous object"
             title="Previous (Left Arrow)"
             className="hidden rounded-full p-1.5 text-white/65 transition hover:bg-white/10 hover:text-white cursor-pointer sm:inline-flex"
           >
@@ -104,7 +100,7 @@ export function ZoomNavigation() {
                 aria-current={active ? "page" : undefined}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                   active
-                    ? "bg-[#E8B85C] text-[#141720] shadow-xs"
+                    ? "bg-[#5CEBFF] text-[#111430] shadow-xs"
                     : "text-white/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
@@ -117,7 +113,7 @@ export function ZoomNavigation() {
           <button
             type="button"
             onClick={() => cycleObject(1)}
-            aria-label="Next desk object"
+            aria-label="Next object"
             title="Next (Right Arrow)"
             className="hidden rounded-full p-1.5 text-white/65 transition hover:bg-white/10 hover:text-white cursor-pointer sm:inline-flex"
           >

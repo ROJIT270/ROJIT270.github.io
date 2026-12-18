@@ -19,6 +19,8 @@ export const OBJECT_ORDER: DeskObjectId[] = [
   "contact"
 ];
 
+const TOUR_STORAGE_KEY = "rojit-room-tour-seen-v1";
+
 /** Returns 'day' between 6:00 AM and 5:59 PM local time, 'night' otherwise. */
 function getRealTimeTheme(): ThemeMode {
   const hour = new Date().getHours();
@@ -31,6 +33,7 @@ interface SceneContextValue {
   isTransitioningTheme: boolean;
   lampOn: boolean;
   showLabels: boolean;
+  showTutorial: boolean;
   activeObject: DeskObjectId | null;
   ambientSound: AmbientSoundMode;
   highlightedSkill: string | null;
@@ -38,6 +41,8 @@ interface SceneContextValue {
   transitionTheme: (target?: ThemeMode) => void;
   toggleLamp: () => void;
   toggleLabels: () => void;
+  startTutorial: () => void;
+  finishTutorial: () => void;
   openObject: (obj: DeskObjectId) => void;
   closeObject: () => void;
   cycleObject: (direction: 1 | -1) => void;
@@ -50,12 +55,12 @@ interface SceneContextValue {
 const SceneContext = createContext<SceneContextValue | null>(null);
 
 export function SceneProvider({ children }: { children: ReactNode }) {
-  // Always initialize from real local time (Day: 6 AM–6 PM, Night: 6 PM–6 AM)
   const [theme, setTheme] = useState<ThemeMode>(() => getRealTimeTheme());
   const [manualOverride, setManualOverride] = useState(false);
   const [isTransitioningTheme, setIsTransitioningTheme] = useState(false);
   const [lampOn, setLampOn] = useState<boolean>(() => getRealTimeTheme() === "night");
   const [showLabels, setShowLabels] = useState(true);
+  const [showTutorial, setShowTutorial] = useState(false);
   const [activeObject, setActiveObject] = useState<DeskObjectId | null>(null);
   const [ambientSound, setAmbientSound] = useState<AmbientSoundMode>("off");
   const [highlightedSkill, setHighlightedSkill] = useState<string | null>(null);
@@ -71,6 +76,21 @@ export function SceneProvider({ children }: { children: ReactNode }) {
     document.documentElement.classList.toggle("dark", theme === "night");
   }, [theme]);
 
+  // Launch the Clash of Clans-style spotlight tutorial automatically on first visit
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(TOUR_STORAGE_KEY) === "done") return;
+    } catch {
+      // Ignore storage restrictions
+    }
+
+    const timer = window.setTimeout(() => {
+      setShowTutorial(true);
+    }, 600);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
   useEffect(() => {
     return () => {
       if (transitionTimerRef.current) window.clearTimeout(transitionTimerRef.current);
@@ -79,26 +99,25 @@ export function SceneProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const runThemeTransition = useCallback(
-    (next: ThemeMode) => {
-      setIsTransitioningTheme(true);
-      setTheme(next);
+  const runThemeTransition = useCallback((next: ThemeMode) => {
+    setIsTransitioningTheme(true);
+    setTheme(next);
 
-      if (lampAutoTimerRef.current) window.clearTimeout(lampAutoTimerRef.current);
-      lampAutoTimerRef.current = window.setTimeout(
-        () => {
-          setLampOn(next === "night");
-        },
-        next === "night" ? 550 : 350
-      );
+    if (lampAutoTimerRef.current) window.clearTimeout(lampAutoTimerRef.current);
+    if (next === "day") {
+      // Turn off immediately when entering daylight so lamp never glows during daytime
+      setLampOn(false);
+    } else {
+      lampAutoTimerRef.current = window.setTimeout(() => {
+        setLampOn(true);
+      }, 550);
+    }
 
-      if (transitionTimerRef.current) window.clearTimeout(transitionTimerRef.current);
-      transitionTimerRef.current = window.setTimeout(() => {
-        setIsTransitioningTheme(false);
-      }, 1350);
-    },
-    []
-  );
+    if (transitionTimerRef.current) window.clearTimeout(transitionTimerRef.current);
+    transitionTimerRef.current = window.setTimeout(() => {
+      setIsTransitioningTheme(false);
+    }, 1350);
+  }, []);
 
   // Automatic real-time sync every 60s (unless visitor manually toggled Sun/Moon)
   useEffect(() => {
@@ -126,15 +145,32 @@ export function SceneProvider({ children }: { children: ReactNode }) {
     [isTransitioningTheme, theme, runThemeTransition]
   );
 
+  // Night-only lamp toggle: cannot be turned on or off during daytime
   const toggleLamp = useCallback(() => {
+    if (theme !== "night") return;
     setLampOn((prev) => !prev);
-  }, []);
+  }, [theme]);
 
   const toggleLabels = useCallback(() => {
     setShowLabels((prev) => !prev);
   }, []);
 
+  const startTutorial = useCallback(() => {
+    setActiveObject(null);
+    setShowTutorial(true);
+  }, []);
+
+  const finishTutorial = useCallback(() => {
+    setShowTutorial(false);
+    try {
+      window.localStorage.setItem(TOUR_STORAGE_KEY, "done");
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, []);
+
   const openObject = useCallback((obj: DeskObjectId) => {
+    setShowTutorial(false);
     setActiveObject(obj);
   }, []);
 
@@ -176,8 +212,9 @@ export function SceneProvider({ children }: { children: ReactNode }) {
         theme,
         isDark: theme === "night",
         isTransitioningTheme,
-        lampOn,
+        lampOn: theme === "night" && lampOn,
         showLabels,
+        showTutorial,
         activeObject,
         ambientSound,
         highlightedSkill,
@@ -185,6 +222,8 @@ export function SceneProvider({ children }: { children: ReactNode }) {
         transitionTheme,
         toggleLamp,
         toggleLabels,
+        startTutorial,
+        finishTutorial,
         openObject,
         closeObject,
         cycleObject,

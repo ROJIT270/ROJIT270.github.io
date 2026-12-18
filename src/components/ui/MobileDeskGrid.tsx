@@ -11,8 +11,8 @@ import { useScene } from "../../context/SceneContext";
 import type { DeskObjectId } from "../../types/portfolio";
 
 const CARDS: { id: DeskObjectId; title: string; prop: string; icon: typeof User }[] = [
-  { id: "laptop", title: "Projects & Terminal", prop: "Laptop", icon: Briefcase },
-  { id: "photoFrame", title: "About Me & Portrait", prop: "Photo Frame", icon: User },
+  { id: "laptop", title: "Projects & Terminal", prop: "Monitor", icon: Briefcase },
+  { id: "photoFrame", title: "About Me & Portrait", prop: "Frame", icon: User },
   { id: "calendar", title: "Education & GPAs", prop: "Calendar", icon: GraduationCap },
   { id: "bookshelf", title: "Skills & Tech Stack", prop: "Bookshelf", icon: BookOpen },
   { id: "notebook", title: "Experience & Resume", prop: "Notebook", icon: FileText },
@@ -20,21 +20,21 @@ const CARDS: { id: DeskObjectId; title: string; prop: string; icon: typeof User 
 ];
 
 export function MobileDeskGrid() {
-  const { openObject, lampOn, toggleLamp } = useScene();
+  const { isDark, openObject, lampOn, toggleLamp } = useScene();
 
   return (
-    <section aria-label="Desk objects" className="mx-auto mt-4 w-full max-w-[1120px] md:hidden">
+    <section aria-label="Room objects" className="mx-auto mt-4 w-full px-3 pb-6 md:hidden">
       <div className="grid grid-cols-2 gap-2.5">
         {CARDS.map(({ id, title, prop, icon: Icon }) => (
           <button
             key={id}
             type="button"
             onClick={() => openObject(id)}
-            className="flex flex-col items-start gap-1.5 rounded-xl border border-black/10 bg-[#FFFDF9]/90 p-3.5 text-left shadow-xs transition active:scale-[0.98] cursor-pointer dark:border-white/10 dark:bg-[#1B2030]/90"
+            className="flex flex-col items-start gap-1.5 rounded-xl border border-[#232B52]/15 bg-[#F7FAFF]/90 p-3.5 text-left shadow-xs transition active:scale-[0.98] cursor-pointer dark:border-[#6B7AD6]/25 dark:bg-[#171C3D]/90"
           >
             <div className="flex w-full items-center justify-between">
-              <Icon className="h-4 w-4 text-[#C86D44] dark:text-[#E8B85C]" />
-              <span className="font-mono-code text-[10px] text-[#5B6270] dark:text-[#9FA8BE]">
+              <Icon className="h-4 w-4 text-[#FF6B7A] dark:text-[#5CEBFF]" />
+              <span className="font-mono-code text-[10px] text-[#4C5880] dark:text-[#9FAAD8]">
                 {prop}
               </span>
             </div>
@@ -43,14 +43,17 @@ export function MobileDeskGrid() {
         ))}
       </div>
 
-      <button
-        type="button"
-        onClick={toggleLamp}
-        className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl border border-black/10 bg-[#FFFDF9]/85 py-2.5 text-xs font-medium cursor-pointer dark:border-white/10 dark:bg-[#1B2030]/85"
-      >
-        <LampDesk className="h-4 w-4 text-[#C86D44] dark:text-[#E8B85C]" />
-        Desk Lamp: {lampOn ? "On" : "Off"}
-      </button>
+      {/* Night-only lamp toggle */}
+      {isDark && (
+        <button
+          type="button"
+          onClick={toggleLamp}
+          className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl border border-[#6B7AD6]/30 bg-[#171C3D]/90 py-2.5 text-xs font-medium text-[#EEF2FF] cursor-pointer"
+        >
+          <LampDesk className="h-4 w-4 text-[#5CEBFF]" />
+          Floor Lamp: {lampOn ? "On" : "Off"}
+        </button>
+      )}
     </section>
   );
 }

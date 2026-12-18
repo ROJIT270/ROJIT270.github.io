@@ -54,7 +54,7 @@
     to bottom,
     transparent 0px,
     transparent 31px,
-    rgba(130, 118, 96, 0.14) 32px
+    rgba(92, 104, 152, 0.14) 32px
   );
 }
 
@@ -63,299 +63,133 @@
     to bottom,
     transparent 0px,
     transparent 31px,
-    rgba(255, 255, 255, 0.05) 32px
+    rgba(136, 162, 255, 0.08) 32px
   );
 }
 
-/* ---------- Interactive Desk Prop Hover & Focus ---------- */
-.desk-prop {
+/* ---------- Dynamic Lighting & Hotspot Shaders ---------- */
+.scene-hotspot {
   cursor: pointer;
   outline: none;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 240ms ease;
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2.5;
+  transition: fill 220ms ease, stroke 220ms ease, filter 220ms ease;
 }
 
-.desk-prop:hover {
-  transform: translateY(-4px) scale(1.018);
-  filter: drop-shadow(0 6px 12px rgba(232, 184, 92, 0.28));
+.scene-hotspot:hover,
+.scene-hotspot:focus-visible,
+.scene-hotspot[data-active="true"] {
+  fill: rgba(92, 235, 255, 0.11);
+  stroke: rgba(92, 235, 255, 0.92);
+  filter: drop-shadow(0 0 10px rgba(92, 235, 255, 0.78));
 }
 
-.desk-prop:focus-visible {
-  transform: translateY(-4px) scale(1.018);
-  filter: drop-shadow(0 0 10px rgba(232, 184, 92, 0.9));
+.scene-hotspot-warm:hover,
+.scene-hotspot-warm:focus-visible,
+.scene-hotspot-warm[data-active="true"] {
+  fill: rgba(255, 224, 138, 0.14);
+  stroke: rgba(255, 224, 138, 0.95);
+  filter: drop-shadow(0 0 12px rgba(255, 210, 110, 0.85));
 }
 
-/* ---------- GPU-Friendly Ambient Room Keyframes ---------- */
-@keyframes cursorBlink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes plantSway {
+/* ---------- GPU-Accelerated Ambient & Tutorial Keyframes ---------- */
+@keyframes lampBreathe {
   0%,
   100% {
-    transform: rotate(-1.6deg);
-  }
-  50% {
-    transform: rotate(2.1deg);
-  }
-}
-
-@keyframes cloudDrift {
-  0% {
-    transform: translateX(-14px);
-  }
-  50% {
-    transform: translateX(18px);
-  }
-  100% {
-    transform: translateX(-14px);
-  }
-}
-
-@keyframes dustFloat {
-  0%,
-  100% {
-    transform: translate(0px, 0px);
-    opacity: 0.22;
-  }
-  50% {
-    transform: translate(9px, -14px);
-    opacity: 0.72;
-  }
-}
-
-@keyframes starTwinkle {
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scale(0.9);
+    opacity: 0.78;
+    transform: scale(0.98);
   }
   50% {
     opacity: 1;
-    transform: scale(1.15);
+    transform: scale(1.04);
   }
 }
 
-@keyframes haloPulse {
+@keyframes screenFlicker {
   0%,
   100% {
-    opacity: 0.45;
-    transform: scale(0.96);
+    opacity: 0.58;
   }
-  50% {
-    opacity: 0.9;
-    transform: scale(1.08);
+  42% {
+    opacity: 0.74;
   }
-}
-
-@keyframes shootingStar {
-  0% {
-    transform: translate(30px, -16px);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 0.95;
-  }
-  100% {
-    transform: translate(-115px, 64px);
-    opacity: 0;
-  }
-}
-
-@keyframes fireflyGlow {
-  0%,
-  100% {
-    transform: translate(0px, 0px);
-    opacity: 0.2;
-  }
-  50% {
-    transform: translate(6px, -8px);
-    opacity: 0.95;
-  }
-}
-
-@keyframes ledPulse {
-  0%,
-  100% {
-    opacity: 0.38;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes steamRise {
-  0% {
-    transform: translateY(4px);
-    opacity: 0;
-  }
-  40% {
-    opacity: 0.65;
-  }
-  100% {
-    transform: translateY(-12px);
-    opacity: 0;
-  }
-}
-
-@keyframes candleFlicker {
-  0%,
-  100% {
-    transform: scale(1) rotate(-1deg);
-    opacity: 0.88;
-  }
-  35% {
-    transform: scale(1.06, 0.96) rotate(1.5deg);
-    opacity: 1;
+  45% {
+    opacity: 0.52;
   }
   70% {
-    transform: scale(0.95, 1.04) rotate(-0.5deg);
-    opacity: 0.82;
+    opacity: 0.68;
   }
 }
 
-@keyframes soundBar {
+@keyframes godRayDrift {
   0%,
   100% {
-    transform: scaleY(0.35);
+    opacity: 0.22;
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: scaleY(1);
+    opacity: 0.34;
+    transform: translate3d(8px, 4px, 0);
   }
 }
 
-/* Exterior window rainfall streaks & sill splashes */
-@keyframes rainFall {
+@keyframes tutorialPulseRing {
   0% {
-    transform: translate3d(18px, -42px, 0);
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  70% {
     opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  88% {
-    opacity: 0.95;
+    transform: scale(1.24);
   }
   100% {
-    transform: translate3d(-26px, 215px, 0);
     opacity: 0;
+    transform: scale(1.24);
   }
 }
 
-@keyframes rainSplash {
+@keyframes tutorialBounce {
   0%,
   100% {
-    transform: scale(0.4);
-    opacity: 0;
+    transform: translateY(0px);
   }
-  40% {
-    transform: scale(1.15);
-    opacity: 0.85;
-  }
-  75% {
-    transform: scale(1.5);
-    opacity: 0;
+  50% {
+    transform: translateY(-7px);
   }
 }
 
-.animate-cursor-blink {
-  animation: cursorBlink 1.1s steps(1) infinite;
+.animate-lamp-breathe {
+  animation: lampBreathe 4.2s ease-in-out infinite;
 }
 
-.animate-plant-sway {
-  transform-box: fill-box;
-  transform-origin: bottom center;
-  animation: plantSway 6.5s ease-in-out infinite;
+.animate-screen-flicker {
+  animation: screenFlicker 5.4s ease-in-out infinite;
 }
 
-.animate-cloud-drift {
-  animation: cloudDrift 18s ease-in-out infinite;
+.animate-godray {
+  animation: godRayDrift 8s ease-in-out infinite;
 }
 
-.animate-dust {
-  animation: dustFloat 9s ease-in-out infinite;
-}
-
-.animate-twinkle {
+.animate-tutorial-pulse {
   transform-box: fill-box;
   transform-origin: center;
-  animation: starTwinkle 3.8s ease-in-out infinite;
+  animation: tutorialPulseRing 1.9s ease-out infinite;
 }
 
-.animate-halo {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: haloPulse 3.6s ease-in-out infinite;
-}
-
-.animate-shooting-star {
-  animation: shootingStar 2s ease-out forwards;
-}
-
-.animate-firefly {
-  animation: fireflyGlow 4.6s ease-in-out infinite;
-}
-
-.animate-led {
-  animation: ledPulse 2.8s ease-in-out infinite;
-}
-
-.animate-steam {
-  animation: steamRise 3.2s ease-in-out infinite;
-}
-
-.animate-candle {
-  transform-box: fill-box;
-  transform-origin: bottom center;
-  animation: candleFlicker 1.9s ease-in-out infinite;
-}
-
-.animate-soundbar {
-  transform-box: fill-box;
-  transform-origin: bottom center;
-  animation: soundBar 0.9s ease-in-out infinite;
-}
-
-.animate-rain {
-  animation: rainFall 0.95s linear infinite;
-}
-
-.animate-splash {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: rainSplash 1.1s ease-out infinite;
+.animate-tutorial-bounce {
+  animation: tutorialBounce 1.15s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-cursor-blink,
-  .animate-plant-sway,
-  .animate-cloud-drift,
-  .animate-dust,
-  .animate-twinkle,
-  .animate-halo,
-  .animate-shooting-star,
-  .animate-firefly,
-  .animate-led,
-  .animate-steam,
-  .animate-candle,
-  .animate-soundbar,
-  .animate-rain,
-  .animate-splash {
+  .animate-lamp-breathe,
+  .animate-screen-flicker,
+  .animate-godray,
+  .animate-tutorial-pulse,
+  .animate-tutorial-bounce {
     animation: none !important;
   }
 
-  .desk-prop,
   .preserve-3d {
     transition: none !important;
   }
