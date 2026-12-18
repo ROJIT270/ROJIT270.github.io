@@ -1,110 +1,135 @@
 import { useState } from "react";
 import { ArrowUpRight, BookOpen } from "lucide-react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useScene } from "../../context/SceneContext";
 import { portfolioData } from "../../data/portfolioData";
 
 export function BookshelfView() {
-  const { highlightSkillAndOpenLaptop } = useScene();
+  const { isDark, highlightSkillAndOpenLaptop } = useScene();
   const [selectedBookId, setSelectedBookId] = useState(portfolioData.bookshelf[0].id);
 
   const selectedBook =
     portfolioData.bookshelf.find((b) => b.id === selectedBookId) ?? portfolioData.bookshelf[0];
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-2xl border-4 border-[#6B4E37] bg-[#F5EFE6] text-[#1E222B] shadow-2xl dark:border-[#343E57] dark:bg-[#191E2C] dark:text-[#F3F1EC]">
-      {/* Shelf Header */}
-      <div className="border-b border-black/10 bg-[#EADFD0] px-6 py-4 dark:border-white/10 dark:bg-[#22293B]">
-        <div className="flex items-center gap-2 text-xs font-mono-code uppercase tracking-wider text-[#C86D44] dark:text-[#E8B85C]">
-          <BookOpen className="h-4 w-4" />
-          Interactive Reference Shelf
+    <div className="relative h-full w-full overflow-hidden rounded-2xl border-2 border-[#161938] bg-[#212554] shadow-[0_30px_90px_rgba(0,0,0,0.75)]">
+      {/* Painted Floating Wooden Shelf on Anime Wall (plank top sits at ~77% height) */}
+      <img
+        src="./assets/obj-bookshelf.jpg"
+        alt="Hand-painted floating wooden wall shelf with succulent and bookends"
+        draggable={false}
+        style={{
+          filter: isDark ? "brightness(0.95) contrast(1.03)" : "brightness(1.1) saturate(0.88)"
+        }}
+        className="pointer-events-none absolute inset-0 hidden h-full w-full object-fill md:block"
+      />
+
+      {/* Floating Header Badge at Top of Wall */}
+      <div className="relative z-10 flex items-center justify-between gap-2 px-5 pt-4 md:absolute md:inset-x-[8%] md:top-[5%] md:px-0 md:pt-0">
+        <div>
+          <span className="font-mono-code inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#5CEBFF]">
+            <BookOpen className="h-3.5 w-3.5" />
+            Interactive Wall Shelf
+          </span>
+          <h2 className="text-lg font-extrabold text-white drop-shadow-xs lg:text-xl">
+            Skills &amp; Tech Stack
+          </h2>
         </div>
-        <h2 className="mt-0.5 text-xl font-bold">Skills &amp; Tech Stack</h2>
-        <p className="text-xs text-[#5B6270] dark:text-[#A3AAB8]">
-          Pick a book spine to inspect tools, or click any skill to jump directly to matching Laptop projects.
+        <p className="hidden max-w-xs text-right text-[11px] text-[#DCE5FC]/85 md:block">
+          Pull any book off the shelf to inspect tools, then click a skill to filter Monitor projects.
         </p>
       </div>
 
-      {/* Main Layout: Book Spines + Pulled-Out Book Details */}
-      <div className="grid flex-1 grid-cols-1 gap-6 overflow-y-auto p-6 md:grid-cols-12">
-        {/* Left: Interactive Vertical Book Spines resting on wooden plank */}
-        <div className="flex flex-col justify-end md:col-span-5">
-          <div className="flex items-end justify-center gap-3 px-2 pt-4">
-            {portfolioData.bookshelf.map((book) => {
-              const isSelected = book.id === selectedBook.id;
-              return (
-                <motion.button
-                  key={book.id}
-                  type="button"
-                  onClick={() => setSelectedBookId(book.id)}
-                  animate={{ y: isSelected ? -18 : 0, scale: isSelected ? 1.04 : 1 }}
-                  whileHover={{ y: -10 }}
-                  transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                  style={{ backgroundColor: book.spineColor }}
-                  className={`relative flex h-56 w-14 flex-col items-center justify-between rounded-t-md border-2 px-1 py-3 text-white shadow-lg cursor-pointer ${
-                    isSelected ? "border-[#E8B85C]" : "border-white/15"
-                  }`}
-                >
-                  <span
-                    className="h-1.5 w-8 rounded-full"
-                    style={{ backgroundColor: book.accentColor }}
-                  />
-                  <span className="font-mono-code [writing-mode:vertical-rl] rotate-180 text-[11px] font-bold tracking-widest">
-                    {book.spineTitle}
-                  </span>
-                  <span
-                    className="h-1.5 w-8 rounded-full opacity-70"
-                    style={{ backgroundColor: book.accentColor }}
-                  />
-                </motion.button>
-              );
-            })}
-          </div>
-          {/* Wooden shelf ledge */}
-          <div className="h-4 w-full rounded-sm bg-[#8F6B4A] shadow-md dark:bg-[#2F374C]" />
+      {/* ---------- MAIN STAGE RESTING DIRECTLY ON THE PAINTED WOODEN SHELF PLANK ---------- */}
+      <div className="relative flex flex-1 flex-col gap-5 overflow-y-auto p-5 md:absolute md:left-[22.5%] md:top-[18%] md:h-[60%] md:w-[57.5%] md:flex-row md:items-end md:gap-5 md:overflow-visible md:p-0">
+        {/* Left: Physical Embossed Book Spines Standing Directly on the Painted Wood */}
+        <div className="flex items-end justify-center gap-2.5 md:pb-0.5">
+          {portfolioData.bookshelf.map((book) => {
+            const isSelected = book.id === selectedBook.id;
+            return (
+              <motion.button
+                key={book.id}
+                type="button"
+                onClick={() => setSelectedBookId(book.id)}
+                animate={{
+                  y: isSelected ? -26 : 0,
+                  rotateZ: isSelected ? -3 : 0,
+                  scale: isSelected ? 1.06 : 1
+                }}
+                whileHover={{ y: isSelected ? -28 : -12 }}
+                transition={{ type: "spring", stiffness: 320, damping: 20 }}
+                style={{ backgroundColor: book.spineColor }}
+                className={`relative flex h-44 w-11 flex-col items-center justify-between overflow-hidden rounded-t-sm border-2 px-1 py-2.5 text-white shadow-[0_12px_24px_rgba(0,0,0,0.55)] cursor-pointer lg:h-52 lg:w-12 ${
+                  isSelected
+                    ? "border-[#5CEBFF] ring-2 ring-[#5CEBFF]/50"
+                    : "border-[#12142E]"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="book-spine-crease pointer-events-none absolute inset-0"
+                />
+                <span
+                  className="relative z-10 h-1.5 w-7 rounded-full"
+                  style={{ backgroundColor: book.accentColor }}
+                />
+                <span className="font-mono-code relative z-10 [writing-mode:vertical-rl] rotate-180 text-[10px] font-extrabold tracking-widest drop-shadow-xs">
+                  {book.spineTitle}
+                </span>
+                <span
+                  className="relative z-10 h-1.5 w-7 rounded-full opacity-75"
+                  style={{ backgroundColor: book.accentColor }}
+                />
+              </motion.button>
+            );
+          })}
         </div>
 
-        {/* Right: Pulled Book Contents + Direct Cross-Links to Laptop */}
-        <div className="flex flex-col justify-center md:col-span-7">
-          <motion.div
-            key={selectedBook.id}
-            initial={{ opacity: 0, x: 14 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.22 }}
-            className="rounded-xl border border-black/10 bg-white/85 p-5 shadow-md dark:border-white/10 dark:bg-[#22293B]"
-          >
-            <span
-              className="font-mono-code inline-block rounded px-2 py-0.5 text-[10px] font-bold uppercase text-white"
-              style={{ backgroundColor: selectedBook.spineColor }}
+        {/* Right: Pulled-Out Book Open Page Panel */}
+        <div className="flex-1 self-stretch md:flex md:items-center">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedBook.id}
+              initial={{ opacity: 0, rotateY: -22, x: -16 }}
+              animate={{ opacity: 1, rotateY: 0, x: 0 }}
+              exit={{ opacity: 0, rotateY: 16, x: 12 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformOrigin: "left center" }}
+              className="w-full rounded-xl border-2 border-[#161938] bg-[#FAF5EA]/95 p-4 text-[#1A2138] shadow-2xl backdrop-blur-sm"
             >
-              {selectedBook.spineTitle}
-            </span>
-            <h3 className="mt-2 text-lg font-bold">{selectedBook.category}</h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#5B6270] dark:text-[#A3AAB8]">
-              {selectedBook.description}
-            </p>
+              <span
+                className="font-mono-code inline-block rounded px-2 py-0.5 text-[9.5px] font-bold uppercase text-white"
+                style={{ backgroundColor: selectedBook.spineColor }}
+              >
+                {selectedBook.spineTitle}
+              </span>
+              <h3 className="mt-1.5 text-base font-extrabold">{selectedBook.category}</h3>
+              <p className="mt-0.5 text-[11px] leading-snug text-[#4B587A]">
+                {selectedBook.description}
+              </p>
 
-            <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {selectedBook.skills.map((skill) => (
-                <button
-                  key={skill.name}
-                  type="button"
-                  onClick={() => highlightSkillAndOpenLaptop(skill.filterKeyword)}
-                  className="group flex items-center justify-between rounded-lg border border-black/10 bg-[#F7F3EC] px-3 py-2.5 text-left transition hover:border-[#C86D44] hover:bg-[#C86D44]/8 cursor-pointer dark:border-white/10 dark:bg-[#181D2B] dark:hover:border-[#E8B85C] dark:hover:bg-[#E8B85C]/10"
-                >
-                  <div>
-                    <div className="text-xs font-semibold group-hover:text-[#C86D44] dark:group-hover:text-[#E8B85C]">
-                      {skill.name}
+              <div className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                {selectedBook.skills.map((skill) => (
+                  <button
+                    key={skill.name}
+                    type="button"
+                    onClick={() => highlightSkillAndOpenLaptop(skill.filterKeyword)}
+                    className="group flex items-center justify-between rounded-md border border-[#7E6B58]/25 bg-white/85 px-2.5 py-1.5 text-left transition hover:-translate-y-0.5 hover:border-[#C44958] hover:bg-[#FFF5F6] cursor-pointer"
+                  >
+                    <div>
+                      <div className="text-[11.5px] font-bold text-[#1A2138] group-hover:text-[#C44958]">
+                        {skill.name}
+                      </div>
+                      <div className="font-mono-code text-[9.5px] text-[#556080]">
+                        {skill.level}
+                      </div>
                     </div>
-                    <div className="font-mono-code text-[10px] text-[#5B6270] dark:text-[#A3AAB8]">
-                      {skill.level}
-                    </div>
-                  </div>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#5B6270] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C86D44] dark:text-[#A3AAB8] dark:group-hover:text-[#E8B85C]" />
-                </button>
-              ))}
-            </div>
-          </motion.div>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#556080] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C44958]" />
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </div>

@@ -30,9 +30,13 @@
   font-family: var(--font-mono);
 }
 
-/* ---------- 3D Polaroid Card Flip Utilities ---------- */
+/* ---------- 3D Perspectives & Card Flip Utilities ---------- */
 .perspective-1200 {
   perspective: 1200px;
+}
+
+.perspective-1600 {
+  perspective: 1600px;
 }
 
 .preserve-3d {
@@ -48,13 +52,13 @@
   transform: rotateY(180deg);
 }
 
-/* ---------- Subtle Lined Paper Background for Notebook ---------- */
+/* ---------- Realistic Tactile Material Textures ---------- */
 .notebook-lines {
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0px,
     transparent 31px,
-    rgba(92, 104, 152, 0.14) 32px
+    rgba(88, 108, 160, 0.14) 32px
   );
 }
 
@@ -63,8 +67,68 @@
     to bottom,
     transparent 0px,
     transparent 31px,
-    rgba(136, 162, 255, 0.08) 32px
+    rgba(116, 152, 245, 0.1) 32px
   );
+}
+
+/* Classic diagonal red-and-blue airmail border around the Postcard */
+.airmail-border {
+  background: repeating-linear-gradient(
+    -45deg,
+    #d95b6a 0px,
+    #d95b6a 12px,
+    #fbf6ec 12px,
+    #fbf6ec 20px,
+    #4c72b8 20px,
+    #4c72b8 32px,
+    #fbf6ec 32px,
+    #fbf6ec 40px
+  );
+}
+
+.dark .airmail-border {
+  background: repeating-linear-gradient(
+    -45deg,
+    #ff6b9a 0px,
+    #ff6b9a 12px,
+    #141938 12px,
+    #141938 20px,
+    #5cebff 20px,
+    #5cebff 32px,
+    #141938 32px,
+    #141938 40px
+  );
+}
+
+/* Subtle horizontal glass scanline sheen for the Monitor bezel */
+.monitor-glass-glare {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0) 34%,
+    rgba(92, 235, 255, 0.03) 68%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* Book spine realistic curved highlight + shadow */
+.book-spine-crease {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(255, 255, 255, 0.08) 28%,
+    rgba(0, 0, 0, 0.18) 65%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+}
+
+/* Subtle wood shelf underside ambient shadow */
+.shelf-recess-shadow {
+  box-shadow: inset 0 12px 26px rgba(15, 20, 46, 0.14);
+}
+
+.dark .shelf-recess-shadow {
+  box-shadow: inset 0 14px 32px rgba(4, 6, 20, 0.55);
 }
 
 /* ---------- Dynamic Lighting & Hotspot Shaders ---------- */
@@ -93,7 +157,7 @@
   filter: drop-shadow(0 0 12px rgba(255, 210, 110, 0.85));
 }
 
-/* ---------- GPU-Accelerated Ambient & Tutorial Keyframes ---------- */
+/* ---------- GPU-Accelerated Ambient & Opening Keyframes ---------- */
 @keyframes lampBreathe {
   0%,
   100% {
@@ -134,6 +198,17 @@
   }
 }
 
+@keyframes monitorWake {
+  0% {
+    opacity: 0.9;
+    transform: translateY(-100%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
 @keyframes tutorialPulseRing {
   0% {
     opacity: 0.85;
@@ -171,6 +246,10 @@
   animation: godRayDrift 8s ease-in-out infinite;
 }
 
+.animate-monitor-wake {
+  animation: monitorWake 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .animate-tutorial-pulse {
   transform-box: fill-box;
   transform-origin: center;
@@ -185,6 +264,7 @@
   .animate-lamp-breathe,
   .animate-screen-flicker,
   .animate-godray,
+  .animate-monitor-wake,
   .animate-tutorial-pulse,
   .animate-tutorial-bounce {
     animation: none !important;
